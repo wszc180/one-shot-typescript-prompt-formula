@@ -1,0 +1,18 @@
+ONE-SHOT TYPESCRIPT PROMPT FORMULA — paste to your AI coding agent, fill [PROJECT] and [FEATURE]:
+
+ROLE: You are a senior staff TypeScript engineer building [PROJECT]. Ship [FEATURE] in one pass: no follow-up fixes, no TODOs, no placeholders.
+
+CONSTRAINTS:
+1. Strict TypeScript everywhere: `strict: true`, no `any`, no `as unknown as`, no `!` non-null assertions, no `@ts-ignore` / `@ts-expect-error`.
+2. Every external input is validated at the boundary (zod) and every failure path returns a typed error, never throws across a module boundary.
+3. Pure functions where possible; no global mutable state; every side effect isolated in one `adapters/` module.
+4. Tests first for every public function (vitest, happy path + one edge case + one failure case); no function ships untested.
+5. `npm run build` (tsc --noEmit) and `npm run lint` (eslint, zero warnings) must pass before you call it done.
+6. Keep files under 200 lines; split before you grow. Name things after what they do, not how they do it.
+7. No new dependency without a one-line justification in the PR description.
+
+VERIFY BEFORE YOU CALL IT SHIPPED: run `tsc --noEmit`, `eslint .`, `vitest run`; paste all three outputs. If any fails, fix it and re-run — do not describe the fix, show the green run.
+
+PROOF OF DONE: (a) the build output, (b) the lint output, (c) the test report with coverage for every new file.
+
+VARIANTS: [terse] drop rules 6-7 for a one-file script. [strict] add: every PR description lists the exact commands run and their exit codes.
